@@ -3,6 +3,40 @@
 import { Asset, Entry } from "contentful";
 import { Document } from "@contentful/rich-text-types";
 
+export interface IArticleFields {
+  /** Title */
+  title: string;
+
+  /** slug */
+  slug?: string | undefined;
+
+  /** Description */
+  description?: string | undefined;
+
+  /** Content */
+  content: Document;
+
+  /** Action */
+  action?: string | undefined;
+}
+
+export interface IArticle extends Entry<IArticleFields> {
+  sys: {
+    id: string;
+    type: string;
+    createdAt: string;
+    updatedAt: string;
+    locale: string;
+    contentType: {
+      sys: {
+        id: "article";
+        linkType: "ContentType";
+        type: "Link";
+      };
+    };
+  };
+}
+
 export interface IMainFields {
   /** Title */
   title?: string | undefined;
@@ -31,9 +65,9 @@ export interface IMain extends Entry<IMainFields> {
   };
 }
 
-export type CONTENT_TYPE = "main";
+export type CONTENT_TYPE = "article" | "main";
 
-export type IEntry = IMain;
+export type IEntry = IArticle | IMain;
 
 export type LOCALE_CODE = "en-US";
 
